@@ -1,0 +1,270 @@
+<div class="container-fluid py-4">
+    <div id="report">
+        <button class="btn btn-primary btn-sm btn-download" (click)="downloadPDF()">
+            <i class="bi bi-download"></i> Download PDF
+        </button>
+        <!-- Page Header -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+            <div>
+                <h3 class="fw-bold mb-1">Attendance Management</h3>
+                <p class="text-muted mb-0">
+                    Manage daily employee attendance
+                </p>
+            </div>
+
+            <div>
+                <label class="form-label fw-semibold">Select Date</label>
+                <input type="date" class="form-control" [(ngModel)]="selectedDate" (change)="loadAttendance()" />
+            </div>
+
+        </div>
+
+
+        <!-- Summary Cards -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="text-muted small">Total Employees</div>
+                        <h3 class="fw-bold mb-0">
+                            {{ employees.length }}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="text-muted small">Present</div>
+                        <h3 class="fw-bold text-success mb-0">
+                            {{ presentAttendence() }}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="text-muted small">Absent</div>
+                        <h3 class="fw-bold text-danger mb-0">
+                            {{ absentAttendence() }}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="text-muted small">Half Day</div>
+                        <h3 class="fw-bold text-warning mb-0">
+                            {{ halfDay() }}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="text-muted small">Leave</div>
+                        <h3 class="fw-bold text-secondary mb-0">
+                            {{ leaveDay() }}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Attendance Table -->
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-header bg-white py-3">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                    <h5 class="fw-bold mb-0">
+                        Daily Attendance Sheet
+                    </h5>
+                    <h5 class="fw-bold mb-3 justify-content-center">
+                        Attendance - {{ selectedDate | date:'dd MMM yyyy' }}
+                    </h5>
+
+                    <span class="badge bg-primary">
+                        {{ selectedDate }}
+                    </span>
+
+
+                </div>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Employee</th>
+                            <th>Employee ID</th>
+                            <th>Department</th>
+                            <th>Attendance Status</th>
+                            <th>Check In</th>
+                            <th>Check Out</th>
+                            <th>Total Hours</th>
+                        </tr>
+                    </thead>
+
+                  <tbody>
+                    <tr *ngFor="let emp of filteredAttendence; let i = index">
+
+                            <!-- Employee Details -->
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+
+                                    <div class="employee-avatar">
+                                        {{ emp.firstName.charAt(0) }}
+                                    </div>
+
+                                    <div>
+                                        <div class="fw-semibold">
+                                            {{ emp.firstName }} {{ emp.lastName }}
+                                        </div>
+
+                                        <small class="text-muted">
+                                            {{ emp.designation }}
+                                        </small>
+                                    </div>
+
+                                </div>
+                            </td>
+
+
+                            <!-- Employee ID -->
+                            <td>
+                                <span class="text-muted">
+                                    EMP-{{ emp.employeeId }}
+                                </span>
+                            </td>
+
+
+                            <!-- Department -->
+                            <td>
+                                <span class="text-muted">  {{ emp.department }}</span>
+                              
+                            </td>
+
+
+                            <!-- Attendance Status -->
+                    
+
+                        <td>
+    <div class="d-flex flex-wrap gap-3">
+
+        <div class="form-check">
+            <input type="radio" class="form-check-input"
+                [checked]="attendanceList[i].status === 'Present'"
+                (change)="markAttendance(i, 'Present')">
+
+            <label class="form-check-label text-success">
+                Present
+            </label>
+        </div>
+
+        <div class="form-check">
+            <input type="radio" class="form-check-input"
+                [checked]="attendanceList[i].status === 'Absent'"
+                (change)="markAttendance(i, 'Absent')">
+
+            <label class="form-check-label text-danger">
+                Absent
+            </label>
+        </div>
+
+        <div class="form-check">
+            <input type="radio" class="form-check-input"
+                [checked]="attendanceList[i].status === 'Half Day'"
+                (change)="markAttendance(i, 'Half Day')">
+
+            <label class="form-check-label text-warning">
+                Half Day
+            </label>
+        </div>
+
+        <div class="form-check">
+            <input type="radio" class="form-check-input"
+                [checked]="attendanceList[i].status === 'Leave'"
+                (change)="markAttendance(i, 'Leave')">
+
+            <label class="form-check-label text-secondary">
+                Leave
+            </label>
+        </div>
+    </div>
+</td>
+           <!-- check In -->
+                <td>
+            <input type="time" [(ngModel)]="attendanceList[i].checkIn" 
+            [disabled]="attendanceList[i].status === 'Absent' || attendanceList[i].status === 'Leave'">
+                </td>
+
+            <!-- check Out -->
+              <td>
+                <input type="time" [(ngModel)]="attendanceList[i].checkOut" [disabled]="attendanceList[i].status === 'Absent' || attendanceList[i].status === 'Leave'"]>
+              </td>
+
+                            <!-- total Hours -->
+                            <td>
+                                {{ totalHours(attendanceList[i].checkIn, attendanceList[i].checkOut) }}
+                            </td>
+
+                            <!-- No Employees -->
+            <tr *ngIf="employees.length === 0">
+
+             <td colspan="6" class="text-center py-5">
+
+            <i class="bi bi-people fs-1 text-muted"></i>
+
+            <h6 class="mt-3 text-muted">
+                No Employees Found
+                </h6>
+
+                <p class="small text-muted mb-0">
+                    Add employees to manage attendance
+                </p>
+                </td>
+
+                </tr>
+              </tbody>
+            </table>
+
+            </div>
+
+
+            <!-- Footer -->
+            <div class="card-footer bg-white py-3">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                    <small class="text-muted">
+                        Total {{ employees.length }} employees
+                    </small>
+
+                    <button class="btn btn-primary px-4" (click)="saveAttendance()">
+                        <i class="bi bi-check-circle me-2"></i>
+                        Save Attendance
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>

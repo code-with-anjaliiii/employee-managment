@@ -1,0 +1,440 @@
+<!-- ADD EMPLOYEE FORM -->
+<section class="content-card">
+  <div class="section-header">
+    <div>
+      <h4>Add New Employee</h4>
+      <p>Enter employee personal and job details</p>
+    </div>
+  </div>
+
+  <!-- import Excel btn -->
+  <!-- Import Excel button dikhai dega.
+  fileInput.click() file picker open karega.
+  accept=".xlsx,.xls" sirf Excel files select karne dega.
+  hidden input ko screen par hide rakhega. -->
+
+  <button class="import-btn btn btn-primary mb-3 me-3" (click)="fileInput.click()">
+    Import Excel
+  </button>
+
+  <button class="import-btn btn btn-primary mb-3" (click)="exportExcel()">
+    Export Excel
+  </button>
+
+  <input #fileInput type="file" accept=".xlsx,.xls" (change)="onFileSelected($event)" hidden />
+  <span *ngIf="selectedFileName">{{selectedFileName}}</span>
+
+
+  <form [formGroup]="myForm" (ngSubmit)="addEmployee()">
+    <h5 class="form-heading">Personal Information</h5>
+
+    <div class="row g-3">
+
+      <div class="col-md-4">
+        <label class="form-label">Employee ID *</label>
+        <input type="text" class="form-control" formControlName="employeeId" placeholder="EMP001">
+        <small class="error"
+          *ngIf="myForm.get('employeeId')?.hasError('required') && myForm.get('employeeId')?.touched">
+          Employee ID is required
+        </small>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">First Name *</label>
+        <input type="text" class="form-control" formControlName="firstName" placeholder="First name">
+        <small class="error" *ngIf="myForm.get('firstName')?.hasError('required')">
+          First name is required
+        </small>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Last Name *</label>
+        <input type="text" class="form-control" formControlName="lastName" placeholder="Last name">
+        <small class="error" *ngIf="myForm.get('lastName')?.hasError('required')">
+          Last name is required
+        </small>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Email Address *</label>
+        <input type="email" class="form-control" formControlName="email" placeholder="example@gmail.com">
+        <small class="error" *ngIf="myForm.get('email')?.hasError('email')">
+          Enter a valid email
+        </small>
+        <small class="error" *ngIf="myForm.get('email')?.hasError('required')">
+          Enter a valid email
+        </small>
+      </div>
+
+      <!-- FormArray -->
+      <div class="col-md-4">
+
+        <label class="form-label">Mobile Number *</label>
+
+        <div formArrayName="phone">
+
+          <div *ngFor="let item of mobile.controls; let i = index" class="d-flex gap-2 mb-2">
+
+            <input type="tel" class="form-control" [formControlName]="i" placeholder="10 digit number">
+
+            <button type="button" class="btn btn-danger" (click)="removeMobile(i)" *ngIf="mobile.length > 1"
+              [disabled]="mobile.length === 1">
+              Remove
+            </button>
+
+          </div>
+
+        </div>
+
+        <button type="button" class="btn btn-primary btn-sm mt-2" (click)="addMobile()">
+          + Add Mobile
+        </button>
+
+      </div>
+
+
+      <div class="col-md-4">
+        <label class="form-label">Joining Date *</label>
+        <input type="date" class="form-control" formControlName="joiningDate">
+      </div>
+
+    </div>
+
+
+    <h5 class="form-heading mt-4">Job Information</h5>
+
+    <div class="row g-3">
+
+      <div class="col-md-4">
+        <label class="form-label">Department *</label>
+        <select class="form-select" formControlName="department">
+          <option value="">Select Department</option>
+          <option value="IT">IT</option>
+          <option value="HR">HR</option>
+          <option value="Sales">Sales</option>
+          <option value="Finance">Finance</option>
+          <option value="Marketing">Marketing</option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Designation *</label>
+        <input type="text" class="form-control" formControlName="designation" placeholder="Software Developer">
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Employment Type *</label>
+        <select class="form-select" formControlName="employmentType">
+          <option value="">Select Type</option>
+          <option value="Full-Time">Full-Time</option>
+          <option value="Part-Time">Part-Time</option>
+          <option value="Contract">Contract</option>
+          <option value="Intern">Intern</option>
+          <option value="Freelance">Freelance</option>
+          <option value="Temporary">Temporary</option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Employment Status *</label>
+        <select class="form-select" formControlName="status">
+          <option value="">Select Status</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Monthly Salary *</label>
+        <input type="number" class="form-control" formControlName="salary" placeholder="Enter salary">
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Address</label>
+        <textarea class="form-control" rows="1" formControlName="address" placeholder="Enter address"></textarea>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-light" (click)="myForm.reset()">Reset</button>
+      <button type="submit" class="btn btn-primary">
+        + Save Employee
+      </button>
+    </div>
+
+  </form>
+</section>
+
+
+<!-- EMPLOYEE LIST -->
+<section class="content-card mt-4">
+
+  <div class="section-header">
+    <div>
+      <h4>Employee Directory</h4>
+      <p>Manage all your employees</p>
+    </div>
+  </div>
+
+
+  <!-- FILTERS -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+      <label class="form-label">Department</label>
+      <select class="form-select" [(ngModel)]="selectedDepartment" (change)="applyFilter()">
+        <option value="">All Departments</option>
+        <option value="IT">IT</option>
+        <option value="HR">HR</option>
+        <option value="Sales">Sales</option>
+        <option value="Finance">Finance</option>
+        <option value="Marketing">Marketing</option>
+      </select>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Status</label>
+      <select class="form-select" [(ngModel)]="selectedStatus" (change)="applyFilter()">
+        <option value="">All Status</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </div>
+
+  </div>
+
+
+
+  <p>Count: {{ paginatedEmployees.length }}</p>
+  <!-- TABLE -->
+  <div class="table-responsive">
+
+    <table class="table employee-table align-middle">
+
+      <thead>
+        <tr>
+          <th>Employee ID</th>
+          <th>Employee Name</th>
+          <th>Email</th>
+          <th>Mobile</th>
+          <th>Department</th>
+          <th>Designation</th>
+          <th>Joining Date</th>
+          <th>Status</th>
+          <th>Salary</th>
+          <th>Address</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let emp of paginatedEmployees">
+
+          <td>{{ emp.employeeId }}</td>
+
+          <td>
+            <strong>{{ emp.firstName }} {{ emp.lastName }}</strong>
+          </td>
+
+          <td>{{ emp.email }}</td>
+
+          <!-- <td>{{ emp.phone}}</td>
+            -->
+          <td>{{ getPhoneDisplay(emp.phone) }}</td>
+          <td>{{ emp.department }}</td>
+
+          <td>{{ emp.designation }}</td>
+
+          <td>{{ emp.joiningDate }}</td>
+
+          <td>
+            <span class="status" [class.active-status]="emp.status === 'Active'"
+              [class.inactive-status]="emp.status === 'Inactive'">
+              {{ emp.status }}
+            </span>
+          </td>
+
+          <td>₹{{ emp.salary }}</td>
+          <td>{{ emp.address }}</td>
+
+          <td>
+            <div class="d-flex gap-2">
+
+              <button class="btn btn-sm btn-outline-primary" type="button" (click)="editEmployee(emp)">
+                Edit
+              </button>
+
+              <button class="btn btn-sm btn-outline-danger" type="button" (click)="deleteEmployee(emp.employeeId)">
+                Delete
+              </button>
+
+              <button class="btn btn-sm btn-outline-success" [routerLink]="['/employee-profile', emp.employeeId]">
+                View Profile
+              </button>
+            </div>
+          </td>
+        </tr>
+
+        <tr *ngIf="filterEmployees.length === 0">
+          <td colspan="11" class="text-center py-4">
+            No Employees Found!
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+    <div class="pagination">
+
+      <button (click)="currentPage = currentPage - 1" [disabled]="currentPage === 1">
+        Previous
+      </button>
+
+      <span>
+        Page {{currentPage}} of {{totalPages}}
+      </span>
+
+      <button (click)="currentPage = currentPage + 1" [disabled]="currentPage === totalPages">
+        Next
+      </button>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- EDIT POPUP -->
+<div class="edit-overlay" *ngIf="editPopup">
+
+  <section class="edit-popup">
+
+    <div class="section-header">
+      <h4>Edit Employee Information</h4>
+      <button type="button" class="btn btn-light" (click)="close()">✕</button>
+    </div>
+
+    <form [formGroup]="editForm" (ngSubmit)="updateEmployee()">
+
+      <div class="row g-3">
+
+        <div class="col-md-6">
+          <label class="form-label">Employee ID</label>
+          <input type="text" class="form-control" formControlName="employeeId">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-control" formControlName="firstName">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-control" formControlName="lastName">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" formControlName="email">
+        </div>
+        <!-- 
+        <div class="col-md-6">
+          <label class="form-label">Phone</label>
+          <input type="tel" class="form-control" formControlName="phone">
+        </div> -->
+
+
+        <div class="col-md-6">
+
+          <label class="form-label">Phone Numbers</label>
+
+          <div formArrayName="phone">
+
+            <div *ngFor="let item of editMobile.controls; let i = index" class="d-flex gap-2 mb-2">
+
+              <input type="tel" class="form-control" [formControlName]="i" placeholder="Enter mobile number">
+
+              <button type="button" class="btn btn-danger" (click)="removeEditMobile(i)" *ngIf="editMobile.length > 1"
+                [disabled]="editMobile.length === 1">
+                Remove
+              </button>
+
+            </div>
+
+          </div>
+
+          <button type="button" class="btn btn-primary btn-sm" (click)="addEditMobile()">
+            + Add Mobile
+          </button>
+
+        </div>
+
+
+        <div class="col-md-6">
+          <label class="form-label">Joining Date</label>
+          <input type="date" class="form-control" formControlName="joiningDate">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Department</label>
+          <select class="form-select" formControlName="department">
+            <option value="">Select Department</option>
+            <option value="IT">IT</option>
+            <option value="HR">HR</option>
+            <option value="Sales">Sales</option>
+            <option value="Finance">Finance</option>
+            <option value="Marketing">Marketing</option>
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Designation</label>
+          <input type="text" class="form-control" formControlName="designation">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Employment Type</label>
+          <select class="form-select" formControlName="employmentType">
+            <option value="">Select Type</option>
+            <option value="Full-Time">Full-Time</option>
+            <option value="Part-Time">Part-Time</option>
+            <option value="Contract">Contract</option>
+            <option value="Intern">Intern</option>
+            <option value="Freelance">Freelance</option>
+            <option value="Temporary">Temporary</option>
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Status</label>
+          <select class="form-select" formControlName="status">
+            <option value="">Select Status</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Monthly Salary</label>
+          <input type="number" class="form-control" formControlName="salary">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Address</label>
+          <textarea class="form-control" formControlName="address"></textarea>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-light" (click)="close()">Cancel</button>
+
+        <button type="submit" class="btn btn-success">
+          Update Employee
+        </button>
+      </div>
+
+    </form>
+  </section>

@@ -1,0 +1,106 @@
+<div class="row g-3 mt-2">
+
+  <!-- IT -->
+  <div class="col-md-4">
+    <div class="department-card" (click)="showDepartment('IT')">
+      <div class="department-icon blue-icon">💻</div>
+      <h5>IT</h5>
+      <p>Technology Department</p>
+      <h3>{{itEmployees()}}</h3>
+    </div>
+  </div>
+
+  <!-- HR -->
+  <div class="col-md-4">
+    <div class="department-card" (click)="showDepartment('HR')">
+      <div class="department-icon green-icon">👥</div>
+      <h5>HR</h5>
+      <p>Human Resources</p>
+      <h3>{{hrEmployees()}}</h3>
+    </div>
+  </div>
+
+  <!-- Sales -->
+  <div class="col-md-4">
+    <div class="department-card" (click)="showDepartment('Sales')">
+      <div class="department-icon orange-icon">📊</div>
+      <h5>Sales</h5>
+      <p>Sales Department</p>
+      <h3>{{salesEmployees()}}</h3>
+    </div>
+  </div>
+
+  <!-- Finance -->
+  <div class="col-md-4">
+    <div class="department-card" (click)="showDepartment('Finance')">
+      <div class="department-icon purple-icon">💰</div>
+      <h5>Finance</h5>
+      <p>Finance Department</p>
+      <h3>{{financeEmployees()}}</h3>
+    </div>
+  </div>
+
+  <!-- Marketing -->
+  <div class="col-md-4">
+    <div class="department-card" (click)="showDepartment('Marketing')">
+      <div class="department-icon pink-icon">📢</div>
+      <h5>Marketing</h5>
+      <p>Marketing Department</p>
+      <h3>{{marketingEmployees()}}</h3>
+    </div>
+  </div>
+
+</div>
+
+<!-- Department Employee List -->
+<div *ngIf="selectedDepartment" class="mt-4 department-table">
+
+  <h4>{{selectedDepartment}} Employees</h4>
+
+  <table class="table table-bordered table-hover">
+
+    <thead class="table-light">
+      <tr>
+        <th>Employee ID</th>
+        <th>Employee Name</th>
+        <th>Department</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let emp of departmentEmployees">
+        <td>{{emp.employeeId}}</td>
+        <td>{{emp.firstName}} {{emp.lastName}}</td>
+        <td>{{emp.department}}</td>
+      </tr>
+
+      <tr *ngIf="departmentEmployees.length === 0">
+        <td colspan="3" class="text-center">
+          No Employees Found
+        </td>
+      </tr>
+    </tbody>
+
+  </table>
+
+</div>
+
+<div class="chart-container">
+
+  <div class="chart-header">
+    <h4>Department Analytics</h4>
+    <p>Employee distribution by department</p>
+  </div>
+
+  <div class="chart-wrapper">
+
+    <canvas
+      baseChart
+      [data]="departmentChartData"
+      [type]="departmentChartType"
+      [options]="departmentChartOptions">
+    </canvas>
+
+  </div>
+
+</div>

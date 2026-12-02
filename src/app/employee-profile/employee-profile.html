@@ -1,0 +1,81 @@
+<div class="profile-container" *ngIf="employee">
+
+    <div class="profile-header">
+        <div>
+            <h2>Employee Profile</h2>
+            <p>Complete employee information</p>
+        </div>
+
+        <a routerLink="/employees" class="btn btn-primary">
+            ← Back to Employees
+        </a>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-avatar">
+            {{ employee.firstName.charAt(0) }}
+        </div>
+
+        <h3>
+            {{employee.firstName}} {{employee.lastName}}
+        </h3>
+
+
+        <p>{{ employee.designation }}</p>
+        <span class="badge bg-success">
+            Active
+        </span>
+
+        <hr>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <strong>Employee ID</strong>
+                <p>{{ employee.employeeId }}</p>
+            </div>
+
+            <div class="col-md-6">
+                <strong>Email</strong>
+                <p>{{ employee.email }}</p>
+            </div>
+
+            <div class="col-md-6">
+                <strong>Phone</strong>
+                <p>{{ getPhoneDisplay(employee.phone) }}</p>
+            </div>
+
+            <div class="col-md-6">
+                <strong>Department</strong>
+                <p>{{ employee.department }}</p>
+            </div>
+
+            <div class="col-md-6">
+                <strong>Joining Date</strong>
+                <p>{{ employee.joiningDate }}</p>
+            </div>
+
+            <div class="col-md-6">
+                <strong>Employment Type</strong>
+                <p>{{ employee.employmentType }}</p>
+            </div>
+
+            <div class="col-md-6">
+                <strong>Monthly Salary</strong>
+                <p>₹{{ employee.salary }}</p>
+            </div>
+
+            <div class="col-md-6">
+                <strong>Address</strong>
+                <p>{{ employee.address }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template>
+    <div class="alert alert-warning m-4">
+        Employee not found!
+        <a routerLink="/employee">Go Back</a>
+    </div>
+</ng-template>

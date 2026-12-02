@@ -1,0 +1,44 @@
+<div class="app-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <h3>Employee<span>Manage</span></h3>
+      <p>Employee Portal</p>
+    </div>
+
+    <p class="menu-heading">MAIN MENU</p>
+    <ul class="sidebar-menu">
+      <li><a routerLink="/dashboard">📊 Dashboard</a></li>
+      <li><a routerLink="/employees"> 👥 Employees</a></li>
+      <li><a routerLink="/attendence">&#128197; Attendance</a></li>
+    </ul>
+
+    <!-- <div class="sidebar-bottom">
+      <a href="#">🚪 Logout</a>
+    </div> -->
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- NAVBAR -->
+    <nav class="top-navbar">
+      <div>
+        <h4>Employee Management</h4>
+        <p>Manage your workforce efficiently</p>
+      </div>
+
+      <div class="nav-right">
+        <input type="text" class="form-control" (input)="onSearch($event)" placeholder="Search employee...">
+        <button class="notification-btn"> 🔍 Search</button>
+
+        <div class="admin-profile">
+          <div class="admin-avatar">A</div>
+          <span>Admin</span>
+        </div>
+      </div>
+    </nav>
+    <router-outlet></router-outlet>
+  </main>
+</div>
