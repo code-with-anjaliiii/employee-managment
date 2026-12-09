@@ -1,0 +1,45 @@
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  height: 100vh;
+  overflow-y: auto;
+  width: 16.666667%;
+}
+
+.main-content {
+  margin-left: 16.666667%;
+  width: 83.333333%;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+  .sidebar {
+    width: 25%;
+  }
+
+  .main-content {
+    margin-left: 25%;
+    width: 75%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+    height: auto;
+    overflow-y: visible;
+  }
+}

@@ -1,23 +1,15 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnInit, } from '@angular/core';
-import { ReactiveFormsModule,FormControl, FormGroup, Validators, Validator, FormsModule } from '@angular/forms';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { Shared } from './shared';
+import { Component} from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+
 
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, RouterLink,  ReactiveFormsModule, FormsModule, RouterOutlet, RouterLinkActive],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 
 export class App{
- constructor(private sharedService: Shared){}
- onSearch(event: Event) {
-  const value = (event.target as HTMLInputElement).value;
-
-  this.sharedService.sendFilter(value);
-}
  }

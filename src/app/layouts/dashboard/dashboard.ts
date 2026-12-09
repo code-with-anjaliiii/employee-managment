@@ -1,34 +1,39 @@
-
-import { Component, OnInit } from '@angular/core';
-import { EmployeeService } from '../services/employee';
+import { Component, OnInit} from '@angular/core';
+import { EmployeeService } from '../../services/employee';
+import { AttendanceService } from '../../services/attendance';
 import { BaseChartDirective } from 'ng2-charts';
 import { Chart, ChartConfiguration, ChartType, registerables } from 'chart.js';
 import { CommonModule } from '@angular/common';
-import { Attendance } from '../models/attendance';
-import { AttendanceService } from '../services/attendance';
-
+import { Attendance } from '../../models/attendance';
+import { Auth } from '../../services/auth';
+import { Route, Router } from '@angular/router';
 
 Chart.register(...registerables);
 
-@Component({
-  selector: 'app-dashboard',
-  standalone: true,
-  imports: [BaseChartDirective, CommonModule],
-  templateUrl: './dashboard.html',
-  styleUrl: './dashboard.css'
-})
 
-export class DashboardComponent implements OnInit {
-  employees: any[] = [];
+@Component({
+  imports: [BaseChartDirective, CommonModule],
+  selector: 'app-dashboard',
+  styleUrl: './dashboard.css',
+  templateUrl: './dashboard.html',
+})
+export class Dashboard {
+   employees: any[] = [];
 
   //charts
   attendance: any[] = [];
 
+  //login
+  loggedInUser: any;
+
   constructor(private employeeService: EmployeeService,
-    private attendanceService: AttendanceService
+    private attendanceService: AttendanceService,
+    private auth: Auth,
+    private router: Router
   ) { }
 
   ngOnInit(): void {
+    // this.loggedInUser = this.auth.getLoggedInUser()
     this.refreshDashboard();
   }
 
@@ -50,7 +55,7 @@ export class DashboardComponent implements OnInit {
   get inactive() {
     return this.employees.filter(emp => emp.status === 'Inactive').length;
   }
-  itEmployees(){
+  itEmployees() {
     return this.employees.filter(emp => emp.department === 'IT').length;
   }
 
@@ -144,4 +149,8 @@ export class DashboardComponent implements OnInit {
       ]
     };
   }
+  //   logout() {
+  //   this.auth.logout();
+  //   this.router.navigate(['/login']);
+  // }
 }

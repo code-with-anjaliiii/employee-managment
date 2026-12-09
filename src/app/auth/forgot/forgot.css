@@ -1,0 +1,82 @@
+* {
+    box-sizing: border-box;
+}
+
+.forgot-page {
+    min-height: 100vh;
+    padding: 20px;
+    background: linear-gradient(135deg, #eef2ff, #f8faff);
+}
+
+.forgot-card {
+    width: 100%;
+    max-width: 420px;
+    border: none;
+    border-radius: 16px;
+    background: #fff;
+    padding: 35px !important;
+}
+
+.forgot-card h3 {
+    color: #243b6b;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.forgot-card p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.form-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-control {
+    height: 46px;
+    border: 1px solid #d5dbea;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+}
+
+.form-control:focus {
+    border-color: #526de5;
+    box-shadow: 0 0 0 3px rgba(82, 109, 229, 0.12);
+}
+
+.btn-primary {
+    height: 46px;
+    background: #405bd5;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #3049bd;
+}
+
+a {
+    color: #405bd5;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .forgot-card {
+        padding: 25px !important;
+    }
+
+    .forgot-card h3 {
+        font-size: 22px;
+    }
+}

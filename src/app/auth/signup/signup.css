@@ -1,0 +1,76 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.container {
+  background: linear-gradient(135deg, #eef2ff, #f8faff);
+  padding: 20px;
+}
+
+.card {
+  border: none;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.card h3 {
+  color: #243b6b;
+  font-weight: 700;
+}
+
+.card p {
+  font-size: 14px;
+}
+
+.form-label {
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+}
+
+.form-control {
+  height: 45px;
+  border-radius: 8px;
+  border: 1px solid #d5dbea;
+  font-size: 14px;
+  padding: 10px 12px;
+}
+
+.form-control:focus {
+  border-color: #526de5;
+  box-shadow: 0 0 0 3px rgba(82, 109, 229, 0.12);
+}
+
+.btn-primary {
+  height: 45px;
+  background: #405bd5;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background: #3049bd;
+}
+
+a {
+  color: #405bd5;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 15px;
+  }
+
+  .card {
+    padding: 22px !important;
+  }
+}

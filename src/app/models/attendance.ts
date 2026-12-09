@@ -1,5 +1,5 @@
 export interface Attendance {
-  employeeId: number;
+  employeeId: string;
   date: string;
   firstName: string;
   lastName: string;

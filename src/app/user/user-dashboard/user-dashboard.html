@@ -1,0 +1,133 @@
+<div class="container-fluid">
+
+    <!-- Welcome Section -->
+    <div class="bg-primary text-white rounded-4 p-4 mb-4">
+        <h3 class="fw-bold">Welcome Back, {{user.name}} 👋</h3>
+        <p class="mb-0">Here's your work overview for today.</p>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold">My Attendance</h5>
+
+        <input type="month" class="form-control w-auto" [(ngModel)]="selectedMonth" (change)="loadAttendance()">
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row g-3">
+
+        <!-- My Profile Summary -->
+        <div class="card border-0 shadow-sm rounded-4 mt-4">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-3">My Profile</h5>
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <small class="text-muted">Full Name</small>
+                        <h6 class="fw-semibold">{{ user.name }}</h6>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Email Address</small>
+                        <h6 class="fw-semibold">{{ user.email }}</h6>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Account Role</small>
+                        <h6 class="fw-semibold text-primary">{{ user.role }}</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Recent Attendance -->
+        <div class="card border-0 shadow-sm rounded-4 mt-4">
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">Recent Attendance</h5>
+                    <span class="badge bg-primary">This Month</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Date</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+
+                        <tbody>
+                            <tr *ngFor="let item of myAttendence">
+                                <td>{{ item.date }}</td>
+                                <td>{{ item.checkIn || '--' }}</td>
+                                <td>{{ item.checkOut || '--' }}</td>
+                                <td>
+                                    <span class="badge" [ngClass]="{
+          'bg-success': item.status === 'Present',
+          'bg-danger': item.status === 'Absent',
+          'bg-warning text-dark': item.status === 'Half Day',
+          'bg-info text-dark': item.status === 'Leave'
+        }">
+                                        {{ item.status }}
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr *ngIf="myAttendence.length === 0">
+                                <td colspan="4" class="text-center text-muted">
+                                    No attendance records found.
+                                </td>
+                            </tr>
+                        </tbody>
+
+
+
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Attendance -->
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <i class="bi bi-calendar-check text-primary fs-2"></i>
+                    <h6 class="text-muted mt-3">Attendance</h6>
+                    <h3 class="fw-bold">{{ presentDays() }} Days</h3>
+                    <small class="text-success">This Month</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Working Hours -->
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <i class="bi bi-clock text-warning fs-2"></i>
+                    <h6 class="text-muted mt-3">Working Hours</h6>
+                    <h3 class="fw-bold">{{ totalMonthlyHours() }}</h3>
+                    <small class="text-muted">Today's Target</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leave Balance -->
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <i class="bi bi-calendar2-x text-danger fs-2"></i>
+                    <h6 class="text-muted mt-3">Leave Balance</h6>
+                    <h3 class="fw-bold">{{ leaveDays() }}</h3>
+                    <small class="text-muted">Remaining Leaves</small>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

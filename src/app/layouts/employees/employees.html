@@ -235,7 +235,7 @@
           <td>{{ emp.employeeId }}</td>
 
           <td>
-            <strong>{{ emp.firstName }} {{ emp.lastName }}</strong>
+            <strong>{{ emp.firstName | uppercase }} {{ emp.lastName |  uppercase }}</strong>
           </td>
 
           <td>{{ emp.email }}</td>
@@ -247,7 +247,8 @@
 
           <td>{{ emp.designation }}</td>
 
-          <td>{{ emp.joiningDate }}</td>
+          <td>{{ emp.joiningDate |  date:'dd/MM/yyyy' }}</td>
+           
 
           <td>
             <span class="status" [class.active-status]="emp.status === 'Active'"
@@ -256,7 +257,7 @@
             </span>
           </td>
 
-          <td>₹{{ emp.salary }}</td>
+          <td>{{ emp.salary | currency: 'INR' }}</td>
           <td>{{ emp.address }}</td>
 
           <td>

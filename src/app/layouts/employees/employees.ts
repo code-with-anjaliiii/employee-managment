@@ -1,23 +1,21 @@
-
 import { CommonModule } from '@angular/common';
-import { EmployeeService } from '../services/employee';
+import { EmployeeService } from '../../services/employee';
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators, ReactiveFormsModule, FormsModule, FormArray } from '@angular/forms';
-import { Shared } from '../shared';
+import { Shared } from '../../shared';
 import { ChangeDetectorRef } from '@angular/core';
 import * as XLSX from 'xlsx';
 import { RouterLink } from '@angular/router';
 
+
 @Component({
-  selector: 'app-employees',
-  standalone: true,
   imports: [CommonModule, ReactiveFormsModule, FormsModule, RouterLink],
+  selector: 'app-employees',
+  styleUrl: './employees.css',
   templateUrl: './employees.html',
-  styleUrl: './employees.css'
 })
-
-export class EmployeeComponent implements OnInit {
-
+export class Employees implements OnInit{
+  
   employees: any[] = [];
   filterEmployees: any[] = [];
 
@@ -231,6 +229,7 @@ export class EmployeeComponent implements OnInit {
     this.employeeService.addEmployee(this.myForm.value);
     this.employees = this.employeeService.getEmployees();
     this.applyFilter();
+    this.cdr.detectChanges();
 
     alert('Submitted');
     this.myForm.reset();
@@ -247,9 +246,9 @@ export class EmployeeComponent implements OnInit {
       const search = this.searchName.toLowerCase().trim();
 
       // Phone array aur old string dono handle honge
-      const phoneMatch = Array.isArray(emp.phone)
-        ? emp.phone.some((p: string) => p.includes(search))
-        : String(emp.phone || '').includes(search);
+     const phoneMatch = Array.isArray(emp.phone)
+  ? emp.phone.some((p: any) => String(p).includes(search))
+  : String(emp.phone || '').includes(search);
 
       const searchMatch =
         fullName.includes(search) ||
@@ -265,12 +264,11 @@ export class EmployeeComponent implements OnInit {
         !this.selectedStatus ||
         emp.status === this.selectedStatus;
 
-       return searchMatch && departmentMatch && statusMatch
+      return searchMatch && departmentMatch && statusMatch
     });
 
     this.currentPage = 1;
   }
-
 
   // Delete
   deleteEmployee(id: string) {
@@ -280,6 +278,7 @@ export class EmployeeComponent implements OnInit {
 
       this.employees = this.employeeService.getEmployees();
       this.applyFilter();
+      this.cdr.detectChanges();
     }
   }
 
@@ -337,14 +336,14 @@ export class EmployeeComponent implements OnInit {
     }
 
     const updateData = this.editForm.value;
-
     this.employeeService.updateEmployee(
       this.editId,
       updateData
     );
 
-    this.employees = this.employeeService.getEmployees();
+    this.employees = [...this.employeeService.getEmployees()];
     this.applyFilter();
+    this.cdr.detectChanges();
 
     this.editPopup = false;
     this.editForm.reset();
@@ -398,7 +397,7 @@ export class EmployeeComponent implements OnInit {
     return this.editForm.get('phone') as FormArray;
   }
 
-  addEditMobile(){
+  addEditMobile() {
     this.editMobile.push(
       new FormControl('', [
         Validators.required,
@@ -406,9 +405,10 @@ export class EmployeeComponent implements OnInit {
       ])
     )
   }
-  
+
   removeEditMobile(index: number) {
     this.editMobile.removeAt(index);
   }
 
 }
+

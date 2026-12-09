@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { EmployeeService } from '../services/employee';
-import { AttendanceService } from '../services/attendance';
-import { Attendance } from '../models/attendance';
-import { Employee } from '../models/employee';
+import { EmployeeService } from '../../services/employee';
+import { AttendanceService } from '../../services/attendance';
+import { Attendance } from '../../models/attendance';
+import { Employee } from '../../models/employee';
 import { CommonModule } from '@angular/common';
-import { Shared } from '../shared';
+import { Shared } from '../../shared';
 import { ChangeDetectorRef } from '@angular/core';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
@@ -17,7 +17,7 @@ import html2canvas from 'html2canvas';
   styleUrl: './attendence.css',
   templateUrl: './attendence.html',
 })
-export class Attendence implements OnInit {
+export class Attendence {
   employees: Employee[] = [];
   attendanceList: Attendance[] = [];
 
@@ -176,6 +176,8 @@ export class Attendence implements OnInit {
     });
   }
 
+  //multi page
+  
   // downloadPDF(): void {
   //   const element = document.getElementById('report');
 
