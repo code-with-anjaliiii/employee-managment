@@ -37,17 +37,18 @@ export class UserDashboard implements OnInit {
       const employee = employees.find(emp =>
         emp.email.toLowerCase() === this.user.email.toLowerCase()
       );
-
       if (employee) {
         this.employeeId = employee.employeeId;
         this.loadAttendance();
       }
-      if (employee) {
-        // Employee ID se attendance filter karna
-        const allAttendance = this.attendenceService.getAttendance();
 
-        this.myAttendence = allAttendance.filter(a => a.employeeId === employee.employeeId);
-      }
+
+      // if (employee) {
+      //   // Employee ID se attendance filter karna
+      //   const allAttendance = this.attendenceService.getAttendance();
+
+      //   this.myAttendence = allAttendance.filter(a => a.employeeId === employee.employeeId);
+      // }
     }
   }
 

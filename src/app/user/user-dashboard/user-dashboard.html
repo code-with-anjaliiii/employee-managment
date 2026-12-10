@@ -2,18 +2,54 @@
 
     <!-- Welcome Section -->
     <div class="bg-primary text-white rounded-4 p-4 mb-4">
-        <h3 class="fw-bold">Welcome Back, {{user.name}} 👋</h3>
+        <h3 class="fw-bold">Welcome {{ user.name }} 😎</h3>
         <p class="mb-0">Here's your work overview for today.</p>
     </div>
 
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h5 class="fw-bold">My Attendance</h5>
+        <h5 class="fw-bold">Attendance summary cards</h5>
 
         <input type="month" class="form-control w-auto" [(ngModel)]="selectedMonth" (change)="loadAttendance()">
     </div>
+    
 
     <!-- Summary Cards -->
     <div class="row g-3">
+         <!-- Attendance -->
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <i class="bi bi-calendar-check text-primary fs-2"></i>
+                    <h6 class="text-muted mt-3">Attendance</h6>
+                    <h3 class="fw-bold">{{ presentDays() }} Days</h3>
+                    <small class="text-success">This Month</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Working Hours -->
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <i class="bi bi-clock text-warning fs-2"></i>
+                    <h6 class="text-muted mt-3">Working Hours</h6>
+                    <h3 class="fw-bold">{{ totalMonthlyHours() }}</h3>
+                    <small class="text-muted">Today's Target</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leave Balance -->
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <i class="bi bi-calendar2-x text-danger fs-2"></i>
+                    <h6 class="text-muted mt-3">Leave Balance</h6>
+                    <h3 class="fw-bold">{{ leaveDays() }}</h3>
+                    <small class="text-muted">Remaining Leaves</small>
+                </div>
+            </div>
+        </div>
 
         <!-- My Profile Summary -->
         <div class="card border-0 shadow-sm rounded-4 mt-4">
@@ -93,41 +129,7 @@
             </div>
         </div>
 
-        <!-- Attendance -->
-        <div class="col-md-6 col-xl-3">
-            <div class="card border-0 shadow-sm rounded-4">
-                <div class="card-body p-4">
-                    <i class="bi bi-calendar-check text-primary fs-2"></i>
-                    <h6 class="text-muted mt-3">Attendance</h6>
-                    <h3 class="fw-bold">{{ presentDays() }} Days</h3>
-                    <small class="text-success">This Month</small>
-                </div>
-            </div>
-        </div>
-
-        <!-- Working Hours -->
-        <div class="col-md-6 col-xl-3">
-            <div class="card border-0 shadow-sm rounded-4">
-                <div class="card-body p-4">
-                    <i class="bi bi-clock text-warning fs-2"></i>
-                    <h6 class="text-muted mt-3">Working Hours</h6>
-                    <h3 class="fw-bold">{{ totalMonthlyHours() }}</h3>
-                    <small class="text-muted">Today's Target</small>
-                </div>
-            </div>
-        </div>
-
-        <!-- Leave Balance -->
-        <div class="col-md-6 col-xl-3">
-            <div class="card border-0 shadow-sm rounded-4">
-                <div class="card-body p-4">
-                    <i class="bi bi-calendar2-x text-danger fs-2"></i>
-                    <h6 class="text-muted mt-3">Leave Balance</h6>
-                    <h3 class="fw-bold">{{ leaveDays() }}</h3>
-                    <small class="text-muted">Remaining Leaves</small>
-                </div>
-            </div>
-        </div>
+       
 
     </div>
 </div>

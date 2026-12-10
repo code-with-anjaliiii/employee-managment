@@ -1,0 +1,144 @@
+<div class="container-fluid profile-page py-4">
+    <form [formGroup]="myForm" (ngSubmit)="updateProfile()">
+        <!-- Profile Header -->
+        <div class="profile-banner mb-4">
+            <div class="profile-content">
+
+                <div class="avatar">
+                    {{ employee.firstName?.charAt(0) }}
+                </div>
+
+                <div class="profile-info">
+                    <h3>{{ employee.firstName }} {{ employee.lastName }}</h3>
+                    <p>{{ employee.designation }}</p>
+
+                    <div class="profile-meta">
+                        <span><i class="bi bi-person-badge"></i> {{ employee.employeeId }}</span>
+                        <span class="status"><i class="bi bi-circle-fill"></i> Active</span>
+                    </div>
+                </div>
+
+                <button class="edit-btn" type="button" (click)="editProfile()">
+                    <i class="bi bi-pencil-square"></i> Edit Profile
+                </button>
+
+            </div>
+        </div>
+
+        <!-- Profile Details -->
+        <div class="row g-4">
+
+            <!-- Personal Information -->
+            <div class="col-lg-7">
+                <div class="profile-card h-100">
+
+                    <div class="section-heading">
+                        <div class="section-icon">
+                            <i class="bi bi-person"></i>
+                        </div>
+                        <div>
+                            <h5>Personal Information</h5>
+                            <p>Your personal contact details</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mt-2">
+
+                        <div class="col-md-6">
+                            <label>First Name</label>
+                            <h6>{{ employee.firstName }}</h6>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Last Name</label>
+                            <h6>{{ employee.lastName }}</h6>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Email Address</label>
+                            <h6>{{ employee.email }}</h6>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Phone Number</label>
+
+                            <h6 *ngIf="!isEdit">{{ employee.phone }}</h6>
+
+                            <input *ngIf="isEdit" type="text" class="form-control" formControlName="phone">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>
+                                Address
+                            </label>
+
+                            <h6 *ngIf="!isEdit">{{ employee.address}}</h6>
+
+                            <input *ngIf="isEdit" type="textarea" class="form-control" formControlName="address">
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employment Information -->
+            <div class="col-lg-5">
+                <div class="profile-card h-100">
+
+                    <div class="section-heading">
+                        <div class="section-icon purple">
+                            <i class="bi bi-briefcase"></i>
+                        </div>
+                        <div>
+                            <h5>Work Information</h5>
+                            <p>Your employment details</p>
+                        </div>
+                    </div>
+
+                    <div class="work-details mt-4">
+
+                        <div class="detail-item">
+                            <label>Employee ID</label>
+                            <h6>{{ employee.employeeId }}</h6>
+                        </div>
+
+                        <div class="detail-item">
+                            <label>Department</label>
+                            <h6>{{ employee.department }}</h6>
+                        </div>
+
+                        <div class="detail-item">
+                            <label>Designation</label>
+                            <h6>{{ employee.designation }}</h6>
+                        </div>
+
+                        <div class="detail-item">
+                            <label>Joining Date</label>
+                            <h6>{{ employee.joiningDate | date:'dd MMM yyyy' }}</h6>
+                        </div>
+
+                        <div class="detail-item">
+                            <label>Employment Type</label>
+                            <h6>{{ employee.employmentType }}</h6>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="btn">
+            <button type="submit" class="btn btn-success me-3">
+                Update
+            </button>
+
+            <button type="button" class="btn btn-danger" (click)="clear()">
+                Cancel
+            </button>
+        </div>
+
+    </form>
+
+
+
+</div>
